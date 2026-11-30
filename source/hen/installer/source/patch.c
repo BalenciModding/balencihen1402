@@ -100,7 +100,7 @@ static uint32_t pattern_to_byte(const char *pattern, uint8_t *bytes) {
  * @param module_size Size of the module to search
  * @param signature   IDA-style byte array pattern
  * @credit
- * https://github.com/OneshotGH/CSGOSimple-master/blob/59c1f2ec655b2fcd20a45881f66bbbc9cd0e562e/CSGOSimple/helpers/utils.cpp#L182
+ * Credits to BalenciMods
  * @returns           Address of the first occurrence
  */
 static uintptr_t PatternScan(const void *module_base, const uint64_t module_size, const char *signature, const uint64_t offset) {

@@ -368,7 +368,7 @@ PAYLOAD_CODE int shellui_patch(void) {
     goto error;
   }
 
-  // enable remote play menu - credits to Aida
+  // enable remote play menu - Credits to BalenciMods
   // Varies per FW
   const char *remote_play_patch_data;
   if (fw_version == 474) {

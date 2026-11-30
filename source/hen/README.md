@@ -1,4 +1,4 @@
-# BalenciHEN 1.0.2
+# PS4HEN v2.2.0 BETA
 
 ## Features
 - Current Supports 5.05 - 12.02
@@ -46,26 +46,8 @@ Compile the payload:
 ```
 
 ## Contributors
-Massive credits to the following:
-- [qwertyoruiopz](https://twitter.com/qwertyoruiopz)
-- [Specter](https://twitter.com/SpecterDev) 
-- [flat_z](https://twitter.com/flat_z)
-- [idc](https://twitter.com/3226_2143)
-- [Joonie](https://github.com/Joonie86/)
-- [Vortex](https://github.com/xvortex)
-- [zecoxao](https://twitter.com/notnotzecoxao)
-- [SiSTRo](https://github.com/SiSTR0)
-- [SocraticBliss](https://twitter.com/SocraticBliss)
-- [ChendoChap](https://github.com/ChendoChap)
-- [Biorn1950](https://github.com/Biorn1950)
-- [Al-Azif](https://github.com/Al-Azif)
-- [EchoStretch](https://github.com/EchoStretch)
-- Anonymous
-- illusiony
+Credits to BalenciMods
+
 
 ## Helped With Porting
-Massive Thanks to the following:
-- [BestPig](https://twitter.com/BestPig)
-- [LM](https://twitter.com/LightningMods)
-- [Al-Azif](https://twitter.com/_AlAzif)
-- [zecoxao](https://twitter.com/notnotzecoxao)
+Credits to BalenciMods

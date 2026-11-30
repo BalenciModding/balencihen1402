@@ -111,7 +111,7 @@ int _main(struct thread *td) {
 
   // Check temp file to prevent re-running HEN
   if (file_exists(IS_INSTALLED_PATH)) {
-    printf_notification("BalenciHEN is already installed. Skipping...");
+    printf_notification("HEN is already installed. Skipping...");
     return 0;
   }
 
@@ -196,12 +196,12 @@ int _main(struct thread *td) {
 
   // Create temp file to prevent re-running HEN
   touch_file(IS_INSTALLED_PATH);
-  printf_notification("Welcome to BalenciHEN %s", VERSION);
+  printf_notification("Welcome to HEN %s", VERSION);
 
   const char *proc = kill_ui ? "SceShellUI" : NULL;
   if (kill_ui) {
     usleep(sleep_sec * u_to_sec);
-    printf_notification("BalenciHEN will restart %s\nin %d seconds...", proc, sleep_sec);
+    printf_notification("HEN will restart %s\nin %d seconds...", proc, sleep_sec);
     usleep(sleep_sec * u_to_sec);
   }
 

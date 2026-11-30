@@ -161,7 +161,7 @@ PAYLOAD_CODE void *get_syscall(uint64_t n) {
   return p->sy_call;
 }
 
-PAYLOAD_CODE int sys_proc_info_handle(struct proc *p, struct sys_proc_info_args *args) {
+int sys_proc_info_handle(struct proc *p, struct sys_proc_info_args *args) {
   args->pid = p->pid;
   char *p_comm = proc_get_p_comm(p);
   memcpy(args->name, p_comm, sizeof(args->name));
@@ -200,25 +200,36 @@ PAYLOAD_CODE int sys_proc_vm_map_handle(struct proc *p, struct sys_proc_vm_map_a
 
   struct vm_map *map = &vm->vm_map;
 
-  vm_map_lock_read(map);
-  if (!args->maps) {
-    args->num = map->nentries;
-  } else {
-    uint64_t limit = args->num;
-    if (limit > (uint64_t)map->nentries) limit = map->nentries;
-    uint64_t written = 0;
-    for (entry = map->header.next;
-         entry && entry != &map->header && written < limit;
-         entry = entry->next) {
-      args->maps[written].start = entry->start;
-      args->maps[written].end = entry->end;
-      args->maps[written].offset = entry->offset;
-      args->maps[written].prot = entry->prot & (entry->prot >> 8);
-      memcpy(args->maps[written].name, entry->name, sizeof(args->maps[written].name));
-      ++written;
-    }
-    args->num = written;
+  int num = map->nentries;
+  if (!num) {
+    vmspace_free(vm);
+    return 0;
   }
+
+  vm_map_lock_read(map);
+
+  if (!args->maps) {
+    args->num = num;
+  } else {
+    if (vm_map_lookup_entry(map, 0, &entry)) {
+      vm_map_unlock_read(map);
+      vmspace_free(vm);
+      return -1;
+    }
+
+    for (uint64_t i = 0; i < args->num; i++) {
+      args->maps[i].start = entry->start;
+      args->maps[i].end = entry->end;
+      args->maps[i].offset = entry->offset;
+      args->maps[i].prot = entry->prot & (entry->prot >> 8);
+      memcpy(args->maps[i].name, entry->name, sizeof(args->maps[i].name));
+
+      if (!(entry = entry->next)) {
+        break;
+      }
+    }
+  }
+
   vm_map_unlock_read(map);
   vmspace_free(vm);
 
@@ -236,9 +247,6 @@ PAYLOAD_CODE int sys_proc_cmd(struct thread *td, struct sys_proc_cmd_args *uap) 
   }
 
   switch (uap->cmd) {
-  case SYS_PROC_INFO:
-    r = sys_proc_info_handle(p, (struct sys_proc_info_args *)uap->data);
-    break;
   case SYS_PROC_VM_MAP:
     r = sys_proc_vm_map_handle(p, (struct sys_proc_vm_map_args *)uap->data);
     break;

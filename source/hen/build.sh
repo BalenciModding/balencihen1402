@@ -17,7 +17,12 @@ mkdir -p tmp
 pushd tmp > /dev/null
 
 # known bundled plugins
-PRX_FILES="plugin_bootloader.prx plugin_loader.prx plugin_mono.prx plugin_server.prx plugin_shellcore.prx"
+PRX_FILES=(plugin_bootloader.prx plugin_loader.prx plugin_mono.prx plugin_server.prx plugin_shellcore.prx)
+
+# BalenciHEN plugin set, shipped in-tree
+if [ -d ../installer/assets/prx ]; then
+  cp -f ../installer/assets/prx/*.prx .
+fi
 
 SKIP_DOWNLOAD=false
 if [ -f plugins.zip ]; then
